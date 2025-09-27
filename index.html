@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Store — v7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="nav-glass">
+    <div class="brand">🎮 Modern Store</div>
+
+    <div class="search-wrap">
+      <input id="searchBox" placeholder="🔍 Cari produk..." oninput="searchProduk(this.value)">
+    </div>
+
+    <div class="icons">
+      <span id="userBadge" class="muted small">Guest</span>
+      <button onclick="openLogin()" title="Login">🔐</button>
+      <button onclick="loadPage('home')" title="Home">🏠</button>
+      <button onclick="loadPage('wishlist')" title="Wishlist">❤️ <span id="badgeWish">0</span></button>
+      <button onclick="loadPage('cart')" title="Keranjang">🛒 <span id="badgeCart">0</span></button>
+      <button onclick="loadPage('orders')" title="Pesanan">📦 <span id="badgeOrders">0</span></button>
+      <button onclick="loadPage('notif')" title="Notifikasi">🔔 <span id="badgeNotif">0</span></button>
+    </div>
+  </header>
+
+  <!-- Konten utama -->
+  <main id="content"></main>
+
+  <!-- Footer -->
+  <footer class="footer-glass">
+    <div>Modern Store • Demo • v7</div>
+    <div>Made with ❤️</div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h3>Login / Daftar Akun</h3>
+      <input id="loginName" class="input" placeholder="Nama Lengkap">
+      <input id="loginEmail" class="input" placeholder="Email">
+      <input id="loginPass" type="password" class="input" placeholder="Password">
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn" onclick="doLogin()">Login</button>
+        <button class="btn ghost" onclick="closeLogin()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
